@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="yandex-games" content="true">
+    <title>Космический Бур</title>
+    <link rel="stylesheet" href="css/ui.css">
+    <script src="https://yandex.ru/games/sdk/v2"></script>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <!-- Верхняя панель -->
+            <div id="top-bar">
+                <div class="resource">
+                    <span class="icon">🪙</span>
+                    <span id="coins">0</span>
+                </div>
+                <div class="resource">
+                    <span class="icon">💎</span>
+                    <span id="ore">0</span>
+                </div>
+                <div id="depth-meter">0м</div>
+            </div>
+
+            <!-- Дрифт индикатор -->
+            <div id="drift-panel">
+                <div id="drift-bar">
+                    <div id="drift-fill"></div>
+                </div>
+                <div id="drift-multiplier">×1.0</div>
+            </div>
+
+            <!-- Кнопки справа -->
+            <div id="right-menu">
+                <button id="btn-upgrades" class="menu-btn" title="Улучшения">🔧</button>
+                <button id="btn-achievements" class="menu-btn" title="Достижения">🏆</button>
+                <button id="btn-settings" class="menu-btn" title="Настройки">⚙️</button>
+            </div>
+
+            <!-- Панель усилителей -->
+            <div id="boosts-panel">
+                <div class="boost-slot" data-boost="power">
+                    <div class="boost-icon">⚡</div>
+                    <div class="boost-timer"></div>
+                </div>
+                <div class="boost-slot" data-boost="speed">
+                    <div class="boost-icon">🚀</div>
+                    <div class="boost-timer"></div>
+                </div>
+                <div class="boost-slot" data-boost="coolant">
+                    <div class="boost-icon">❄️</div>
+                    <div class="boost-timer"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальные окна -->
+        <div id="modal-upgrades" class="modal hidden">
+            <div class="modal-content">
+                <h2>УЛУЧШЕНИЯ</h2>
+                <div class="upgrades-grid">
+                    <!-- Генерируется JS -->
+                </div>
+                <button class="close-modal">✕</button>
+            </div>
+        </div>
+
+        <div id="modal-achievements" class="modal hidden">
+            <div class="modal-content">
+                <h2>ДОСТИЖЕНИЯ</h2>
+                <div id="achievements-list"></div>
+                <button class="close-modal">✕</button>
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- Скрипты -->
+    <script src="js/utils/Utils.js"></script>
+    <script src="js/core/Renderer.js"></script>
+    <script src="js/core/Input.js"></script>
+    <script src="js/entities/Particle.js"></script>
+    <script src="js/entities/Layer.js"></script>
+    <script src="js/entities/Drill.js"></script>
+    <script src="js/systems/Economy.js"></script>
+    <script src="js/systems/Upgrades.js"></script>
+    <script src="js/systems/DriftSystem.js"></script>
+    <script src="js/systems/SaveManager.js"></script>
+    <script src="js/core/Game.js"></script>
+</body>
+</html>
